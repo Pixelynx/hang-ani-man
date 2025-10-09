@@ -1,4 +1,33 @@
-HANGMANPICS = [
+import random
+
+
+WORD_BANK = [
+"Naruto Uzumaki",
+"Goku",
+"Monkey D. Luffy",
+"Trafalgar D. Water Law",
+"Monkey D. Dragon",
+"Monkey D. Garp",
+"Ash Ketchum",
+"Eren Yeager",
+"Mikasa Ackerman",
+"Gojo Satoru",
+"Tanjiro Kamado",
+"Midoriya Izuku",
+"Roronoa Zoro",
+"Jotaro Kujo",
+"Edward Elric",
+"Kakashi Hatake",
+"Levi Ackerman",
+"Itachi Uchiha",
+"Killua Zoldyck",
+"Rem",
+"Asuna Yuuki",
+"Ichigo Kurosaki",
+"Sakura Yamauchi"
+]
+
+HANGMAN_PICS = [
 r'''
   +---+
   |   |
@@ -56,4 +85,44 @@ r'''
       |
 =========''']
 
-print(HANGMANPICS[-1])
+def invalid_input() -> str:
+    raise ValueError("Please enter a valid response.")
+
+def select_random_word() -> str:
+    return random.choice(WORD_BANK)
+
+def game_lose(hangman: str, word: str) -> None:
+    print("LOSE STATE")
+    print(hangman)
+    print(word)
+
+def populate_blank_spaces(word: str) -> str:
+    spaces = ""
+    for letter in word:
+        if letter == " ":
+            spaces = spaces + " "
+        elif letter == ".":
+            spaces = spaces + ""
+        else:
+            spaces = spaces + "_"
+    print(word)
+    return spaces
+
+def populate_hang_man(errors_left: int, word: str) -> str | None:
+    if errors_left == 6:
+        return HANGMAN_PICS[0]
+    if errors_left == 5:
+        return HANGMAN_PICS[1]
+    if errors_left == 4:
+        return HANGMAN_PICS[2]
+    if errors_left == 3:
+        return HANGMAN_PICS[3]
+    if errors_left == 2:
+        return HANGMAN_PICS[4]
+    if errors_left == 1:
+        return HANGMAN_PICS[5]
+    if errors_left == 0:
+        return game_lose(HANGMAN_PICS[6], word)
+
+# print(populate_blank_spaces(select_random_word()))
+game_lose(HANGMAN_PICS[6], select_random_word())
