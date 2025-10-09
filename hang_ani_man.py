@@ -108,21 +108,22 @@ def populate_blank_spaces(word: str) -> str:
     print(word)
     return spaces
 
-def populate_hang_man(errors_left: int, word: str) -> str | None:
+def populate_hang_man(errors_left: int, word: str) -> None:
     if errors_left == 6:
-        return HANGMAN_PICS[0]
+        print(HANGMAN_PICS[0])
     if errors_left == 5:
-        return HANGMAN_PICS[1]
+        print(HANGMAN_PICS[1])
     if errors_left == 4:
-        return HANGMAN_PICS[2]
+        print(HANGMAN_PICS[2])
     if errors_left == 3:
-        return HANGMAN_PICS[3]
+        print(HANGMAN_PICS[3])
     if errors_left == 2:
-        return HANGMAN_PICS[4]
+        print(HANGMAN_PICS[4])
     if errors_left == 1:
-        return HANGMAN_PICS[5]
+        print(HANGMAN_PICS[5])
     if errors_left == 0:
         return game_lose(HANGMAN_PICS[6], word)
 
 # print(populate_blank_spaces(select_random_word()))
-game_lose(HANGMAN_PICS[6], select_random_word())
+word = select_random_word()
+populate_hang_man(0, word)
