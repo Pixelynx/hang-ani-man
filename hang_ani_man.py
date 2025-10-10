@@ -123,17 +123,23 @@ def game_lose(hangman: str, word: str) -> None:
     print(hangman)
     print(word)
 
-def populate_blank_spaces(word: str) -> None:
-    spaces = ""
+def create_blanks(word: str) -> list[str]:
+    spaces = []
     for letter in word:
         if letter == " ":
-            spaces = spaces + " "
+            spaces.append(" ") # type: ignore
         elif letter == ".":
-            spaces = spaces + ""
+            spaces.append("") # type: ignore
         else:
-            spaces = spaces + "_"
+            spaces.append("_") # type: ignore
     print(word)
+    return spaces # type: ignore
+
+def populate_blank_spaces(spaces: list[str], char: str, indicies: list[int]) -> list[str]:
+    for index in indicies:
+        spaces[index] = char
     print(spaces)
+    return spaces
 
 def populate_hang_man(guesses_left: int, word: str) -> None:
     if guesses_left == 6:
@@ -161,23 +167,30 @@ def check_user_guess(available_chars: dict[str, bool]) -> tuple[bool, str | None
     
 def play_hang_man():
     selected_character = select_random_word()
-    # split_chars = list(selected_character)
     available_chars = {char.lower(): False for char in selected_character if char.isalpha()}
     guesses_left = 6
-    # letters_guessed = []
 
     print(greeting)
-    print(available_chars)
+
+    letters_guessed = create_blanks(selected_character)
 
     while guesses_left > 0:
+        guessed_letter = ""
+        char_indicies: list[int] = []
+
         populate_hang_man(guesses_left, selected_character)
-        populate_blank_spaces(selected_character)
+        print("".join(letters_guessed))
+        print(letters_guessed)
+
         valid_guess, char = check_user_guess(available_chars)
         if valid_guess == False:
             guesses_left -= 1
         else:
             if char is not None:
+                guessed_letter = char
                 available_chars[char] = True
+                char_indicies = [i for i, c in enumerate(list(selected_character.lower())) if c == char]
+                letters_guessed = populate_blank_spaces(letters_guessed, guessed_letter, char_indicies)
             else:
                 return ValueError("Something is very wrong here.")
     # greeting + show empty hangman + random word selected spaces
@@ -188,10 +201,8 @@ def play_hang_man():
     # if user fills in all letters; game_win + current hangman state
     # is user uses up all guesses; game_lose
 
-# print(populate_blank_spaces(select_random_word()))
 word = select_random_word()
 play_hang_man()
 
 # game_win()
-# check_letter_valid(user_input: str) -> bool
 # play_hang_man()
